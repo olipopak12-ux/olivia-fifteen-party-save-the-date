@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OliviafifteenParty.SavetheDate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sección 1: Imagen principal -->
+  <section class="hero">
+    <a href='https://postimg.cc/5XZV3X8D' target='_blank'><img src='https://i.postimg.cc/R00ZvfhC/Whats-App-Image-2026-12-18-at-8-30-14-PM.jpg' border='0' alt='Whats-App-Image-2026-12-18-at-8-30-14-PM'></a>
+      </section>
+
+  <!-- Sección 2: Texto minimalista -->
+  <section class="details">
+    <div class="details-content" id="revealText">
+      <h1 class="title">Olivia’s Fifteen Party</h1>
+      <p class="date">10/06/27</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
