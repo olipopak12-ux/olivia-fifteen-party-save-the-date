@@ -2,7 +2,7 @@ const target = document.getElementById('revealText');
 const detailsSection = document.querySelector('.details');
 
 // Tiempo de espera en milisegundos antes de bajar automáticamente (ej. 4000 = 4 segundos)
-const AUTO_SCROLL_DELAY = 4000;
+const AUTO_SCROLL_DELAY = 3000;
 
 let hasAutoScrolled = false;
 let autoScrollTimer = null;
