@@ -1,28 +1,35 @@
 const target = document.getElementById('revealText');
 const detailsSection = document.querySelector('.details');
 
-// Tiempo de espera en milisegundos antes de bajar automáticamente (ej. 4000 = 4 segundos)
-const AUTO_SCROLL_DELAY = 3000;
+// Espera total antes de bajar (ej. 6000 = 6s, así la música arranca 3s antes)
+const AUTO_SCROLL_DELAY = 6000;
+const MUSIC_LEAD_TIME = 3000;
 
 let hasAutoScrolled = false;
+let hasStartedMusic = false;
 let autoScrollTimer = null;
+let musicTimer = null;
 
-// Transición suave al aparecer la segunda sección durante el scroll
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-      }
-    });
-  },
-  {
-    threshold: 0.25
-  }
-);
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+    }
+  });
+}, { threshold: 0.25 });
 
 if (target) {
   observer.observe(target);
+}
+
+const musica = document.getElementById('musica');
+
+function startMusic() {
+  if (hasStartedMusic || !musica) return;
+  musica.muted = false;
+  musica.play().then(() => {
+    hasStartedMusic = true;
+  }).catch(() => {});
 }
 
 function cancelAutoScroll() {
@@ -30,13 +37,18 @@ function cancelAutoScroll() {
     clearTimeout(autoScrollTimer);
     autoScrollTimer = null;
   }
+  if (musicTimer) {
+    clearTimeout(musicTimer);
+    musicTimer = null;
+  }
 }
 
 function startAutoScroll() {
   if (hasAutoScrolled || !detailsSection) return;
-
-  // Solo programa el descenso si el usuario todavía está arriba (en la portada)
   if (window.scrollY < window.innerHeight * 0.25) {
+    const musicDelay = Math.max(0, AUTO_SCROLL_DELAY - MUSIC_LEAD_TIME);
+    musicTimer = setTimeout(startMusic, musicDelay);
+
     autoScrollTimer = setTimeout(() => {
       if (hasAutoScrolled) return;
       hasAutoScrolled = true;
@@ -45,25 +57,13 @@ function startAutoScroll() {
   }
 }
 
-// Si el invitado scrollea, toca o usa la rueda antes de tiempo, cancela el auto-scroll
 ['wheel', 'touchstart', 'keydown'].forEach((eventName) => {
   window.addEventListener(eventName, () => {
     hasAutoScrolled = true;
     cancelAutoScroll();
+    startMusic();
   }, { passive: true });
 });
 
+document.addEventListener('click', startMusic, { once: true });
 window.addEventListener('load', startAutoScroll);
-const musica = document.getElementById("musica");
-
-function iniciarMusica() {
-  if (!musica) return;
-  musica.play().then(() => {
-    document.removeEventListener("click", iniciarMusica);
-    document.removeEventListener("touchstart", iniciarMusica);
-  }).catch(() => {});
-}
-
-window.addEventListener("DOMContentLoaded", iniciarMusica);
-document.addEventListener("click", iniciarMusica, { once: true });
-document.addEventListener("touchstart", iniciarMusica, { once: true });
