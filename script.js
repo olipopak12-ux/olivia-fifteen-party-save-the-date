@@ -54,3 +54,16 @@ function startAutoScroll() {
 });
 
 window.addEventListener('load', startAutoScroll);
+const musica = document.getElementById("musica");
+
+function iniciarMusica() {
+  if (!musica) return;
+  musica.play().then(() => {
+    document.removeEventListener("click", iniciarMusica);
+    document.removeEventListener("touchstart", iniciarMusica);
+  }).catch(() => {});
+}
+
+window.addEventListener("DOMContentLoaded", iniciarMusica);
+document.addEventListener("click", iniciarMusica, { once: true });
+document.addEventListener("touchstart", iniciarMusica, { once: true });
